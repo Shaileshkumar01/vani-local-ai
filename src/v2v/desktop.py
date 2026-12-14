@@ -145,12 +145,12 @@ def install_desktop_shortcuts() -> list[Path]:
             ps_script = (
                 f"$ws = New-Object -ComObject WScript.Shell; "
                 f"$s = $ws.CreateShortcut('{lnk}'); "
-                f"$s.TargetPath = 'cmd.exe'; "
-                f"$s.Arguments = '/c \"\"{bat_path}\"\"'; "
+                f"$s.TargetPath = '{bat_path}'; "
+                f"$s.Arguments = ''; "
                 f"$s.WorkingDirectory = '{repo_root}'; "
                 f"$s.IconLocation = '{ico_path},0'; "
                 f"$s.Description = 'Launch Vani Voice AI Desktop App'; "
-                f"$s.WindowStyle = 7; "
+                f"$s.WindowStyle = 1; "
                 f"$s.Save()"
             )
             subprocess.run(
